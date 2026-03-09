@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lista de Usuários</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='usuarios.css') }}" />
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="header-topo">
+            <h1>Usuários Cadastrados</h1>
+            <div class="info-sessao">
+                Logado como: <strong>{{ session.usuario_nome }}</strong>
+                ({{ session.usuario_perfil }})
+                &nbsp;|&nbsp;
+                <a href="{{ url_for('logout') }}">Sair</a>
+            </div>
+        </div>
+
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% if mensagens %}
+                {% for categoria, mensagem in mensagens %}
+                    <div class="flash {{ categoria }}">{{ mensagem }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- ATIVIDADE 1 — ITEM 5: Contador de usuários -->
+        <p class="contador">
+            Total de usuários cadastrados: <strong>{{ total }}</strong>
+        </p>
+
+        <!-- ATIVIDADE 2 — ITEM 2: Campo de busca por nome ou CPF -->
+        <form method="GET" action="{{ url_for('buscar_usuarios') }}" class="form-busca">
+            <input
+                type="text"
+                name="q"
+                placeholder="Buscar por nome ou CPF..."
+                value="{{ busca }}"
+            />
+            <!-- mantém a ordenação atual ao buscar -->
+            <input type="hidden" name="ordem" value="{{ ordem }}" />
+            <button type="submit">Buscar</button>
+            {% if busca %}
+                <a href="{{ url_for('buscar_usuarios', ordem=ordem) }}" class="btn-limpar">Limpar</a>
+            {% endif %}
+        </form>
+
+        <!-- ATIVIDADE 2 — ITEM 3: Links de ordenação por idade -->
+        <div class="ordenacao">
+            Ordenar por idade:
+            <a href="{{ url_for('buscar_usuarios', q=busca, ordem='asc') }}"
+               class="btn-ordem {{ 'ativo' if ordem == 'asc' else '' }}">
+                ↑ Crescente
+            </a>
+            <a href="{{ url_for('buscar_usuarios', q=busca, ordem='desc') }}"
+               class="btn-ordem {{ 'ativo' if ordem == 'desc' else '' }}">
+                ↓ Decrescente
+            </a>
+            {% if ordem %}
+                <a href="{{ url_for('buscar_usuarios', q=busca) }}" class="btn-limpar">Sem ordenação</a>
+            {% endif %}
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>E-mail</th>
+                    <th>Idade</th>
+                    <th>Perfil</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for usuario in usuarios %}
+                <tr>
+                    <td>{{ usuario.nome }}</td>
+                    <td>{{ usuario.cpf }}</td>
+                    <td>{{ usuario.email }}</td>
+                    <td>{{ usuario.idade }}</td>
+                    <!-- ATIVIDADE 2 — ITEM 4: exibe perfil do usuário -->
+                    <td>
+                        <span class="badge {{ 'badge-admin' if usuario.get('perfil') == 'admin' else 'badge-comum' }}">
+                            {{ usuario.get('perfil', 'comum') }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="acoes">
+
+                            <!--
+                                ATIVIDADE 2 — ITEM 4:
+                                Botão editar aparece para admin OU para o próprio usuário
+                            -->
+                            {% if session.usuario_perfil == 'admin' or session.usuario_id == usuario.id %}
+                                <a href="{{ url_for('editar_usuario', cpf=usuario.cpf) }}">
+                                    <button type="button" class="btn-editar">Editar</button>
+                                </a>
+                            {% endif %}
+
+                            <!--
+                                ATIVIDADE 2 — ITEM 4:
+                                Botão excluir aparece APENAS para admin
+                            -->
+                            {% if session.usuario_perfil == 'admin' %}
+                                <form action="{{ url_for('deletar_usuario') }}"
+                                      method="post"
+                                      onsubmit="return confirm('Tem certeza que deseja deletar este usuário?');">
+                                    <input type="hidden" name="cpf" value="{{ usuario.cpf }}" />
+                                    <button type="submit" class="btn-excluir">Excluir</button>
+                                </form>
+                            {% endif %}
+
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+
+                {% if not usuarios %}
+                <tr>
+                    <td colspan="6" style="text-align:center; color:#888;">
+                        Nenhum usuário encontrado.
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+    </div>
+</body>
+</html>

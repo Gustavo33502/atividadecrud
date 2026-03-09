@@ -1,0 +1,11 @@
+[
+    {
+        "id": "823b544e-991f-460e-b9cb-e1fe31a9efa3",
+        "nome": "Admin",
+        "cpf": "11111111111",
+        "email": "admin@email.com",
+        "idade": 25,
+        "senha": "scrypt:32768:8:1$rToShy4m9dbgRpQU$0d323ffb4ec036ba7a3103927a1db58e8dec195c09c24618c90b944ddfda9475f56901d07524dd4ceee2dc13de7030e6055bcddb7405a86bdb661ccf00bb92cc",
+        "perfil": "admin"
+    }
+]
