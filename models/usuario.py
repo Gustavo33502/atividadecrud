@@ -1,6 +1,6 @@
 import uuid
 
-class usuario:
+class Usuario:
 
     def __init__(self, nome, cpf, email, idade, senha, perfil="comum"):
         self.id = str(uuid.uuid4())

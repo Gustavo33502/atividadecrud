@@ -1,11 +1,11 @@
 [
     {
-        "id": "823b544e-991f-460e-b9cb-e1fe31a9efa3",
-        "nome": "Admin",
-        "cpf": "11111111111",
-        "email": "admin@email.com",
-        "idade": 25,
-        "senha": "scrypt:32768:8:1$rToShy4m9dbgRpQU$0d323ffb4ec036ba7a3103927a1db58e8dec195c09c24618c90b944ddfda9475f56901d07524dd4ceee2dc13de7030e6055bcddb7405a86bdb661ccf00bb92cc",
-        "perfil": "admin"
+        "id": "6a62a5da-7353-4f26-9fa5-090c5bf2f101",
+        "nome": "gustavo",
+        "cpf": "111.111.111-11",
+        "email": "gustavo.l.medeiros7@aluno.senai.br",
+        "idade": 22,
+        "senha": "scrypt:32768:8:1$3FXcGGD1lma5u9SB$74744c0bf020ab87d0d52713640408614db0bcceb7519c00132173b1505ee98bdb639b6a36fae22de348259235afcedb0934e7a9bad1a3686d20119fa8b18014",
+        "perfil": "comum"
     }
 ]
