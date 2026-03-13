@@ -2,7 +2,7 @@ import uuid
 
 class Usuario:
 
-    def __init__(self, nome, cpf, email, idade, senha, perfil="comum"):
+    def __init__(self, nome: str, cpf: str, email: str, idade: str, senha: str, perfil="comum"):
         self.id = str(uuid.uuid4())
         self.nome = nome
         self.cpf = cpf
@@ -28,3 +28,18 @@ class Usuario:
                  "perfil" : self.perfil
 
             }
+    
+    @classmethod
+    def from_dict(cls, dados:dict) -> "Usuario":
+          usuario = cls.__new__(cls)
+          usuario.id = dados.get("id", str(uuid.uuid4))
+          usuario.nome = dados.get("nome","")
+          usuario.cpf = dados.get("cpf","")
+          usuario.email = dados.get("email","")
+          usuario.idade = int(dados.get("idade","0"))
+          usuario.perfil = dados.get("perfil","comum")
+          return usuario 
+
+
+def _repr_(self) -> str:
+      return f"<Usuario nome={self.nome} cpf={self.cpf} perfil={self.perfil}"

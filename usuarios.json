@@ -7,5 +7,14 @@
         "idade": 22,
         "senha": "scrypt:32768:8:1$3FXcGGD1lma5u9SB$74744c0bf020ab87d0d52713640408614db0bcceb7519c00132173b1505ee98bdb639b6a36fae22de348259235afcedb0934e7a9bad1a3686d20119fa8b18014",
         "perfil": "comum"
+    },
+    {
+        "id": "3f7da4e2-0b6d-4da4-b129-714c59ffbe51",
+        "nome": "elizabeth",
+        "cpf": "859.635.415-55",
+        "email": "elizabeth@gmail.com",
+        "idade": 29,
+        "senha": "scrypt:32768:8:1$BD5VHzyuVsJYYl5X$5d0dc70adeb9d34c53c0f96819f84d39445c697bb33346aa24d2ca451c12d5b821b4b606d38b603db07d5e51022361533f33ab4b6349ef54c9c312105271aa2b",
+        "perfil": "admin"
     }
 ]
