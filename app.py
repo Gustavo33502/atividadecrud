@@ -3,6 +3,7 @@ import json
 import os
 import re
 from werkzeug.security import generate_password_hash, check_password_hash
+from controllers.auth_controller import auth_bp
 
 # Importando as classes das suas respectivas pastas
 from models.usuario import Usuario
